@@ -12,6 +12,7 @@ package org.isis.logserver.server;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.Inet4Address;
 
 import org.isis.logserver.jms.JmsHandler;
 import org.isis.logserver.message.MessageMatcher;
@@ -61,8 +62,9 @@ public class PortListener extends Thread
     		{
     			try
     			{
-    				listener = new ServerSocket(port);
-    				System.out.println("Listening for messages on port " + port);
+    				// bind listener to loopback
+    				listener = new ServerSocket(port, 50, Inet4Address.getByName("127.0.0.1"));
+    				System.out.println("Listening for messages on 127.0.0.1 port " + port);
     			}
     			catch(IOException ex)
     			{
